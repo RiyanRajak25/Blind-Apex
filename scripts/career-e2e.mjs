@@ -151,9 +151,19 @@ try {
   await page.keyboard.press('k')
   await page.keyboard.press('r')
 
+  const results = []
   for (let i=0;i<2;i++) {
     await driveCoopStageToFinish(page)
     await state('results')
+    const result = await page.evaluate(() => ({
+      medal: document.getElementById('resMedal')?.textContent?.trim() || '',
+      time: document.getElementById('resTime')?.textContent?.trim() || '',
+      damage: document.querySelector('#resRows b:nth-of-type(3)')?.textContent?.trim() || '',
+    }))
+    assert.notEqual(result.medal, 'RETIRED', `Stage ${i + 1} ended as DNF: ${JSON.stringify(result)}`)
+    const progress = await career()
+    assert.equal(progress.finishes, i + 1, `Unexpected career finish count after stage ${i + 1}: ${JSON.stringify(result)}`)
+    results.push(result)
     if (i===0) {
       await act('replay'); await state('replay')
       const cockpit=page.locator('#cockpit')
@@ -200,7 +210,7 @@ try {
 
   await writeFile(join(root,'docs/qa/career.json'),JSON.stringify({
     browser:run.browser.version(),stage:'Custom Seed (qa-coop-cedars)',seed:'qa-coop-cedars',
-    finishes:earned.finishes,earnedCredits:earned.credits,carPurchase:1200,
+    finishes:earned.finishes,earnedCredits:earned.credits,carPurchase:1200,results,
     tests:['custom seed','same-screen map','passenger calls','recovery','two complete stages','replay camera/pause','earned purchase','car customization','reload persistence','malformed save fallback']
   },null,2))
 } finally {await run.close()}

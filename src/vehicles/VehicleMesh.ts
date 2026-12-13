@@ -254,7 +254,7 @@ export interface VehicleRig {
   extGroup: THREE.Group;
   cabGroup: THREE.Group;
   cockpit: CockpitRig;
-  wheels: { pivot: THREE.Group; spin: THREE.Group; isFront: boolean }[];
+  wheels: { pivot: THREE.Group; spin: THREE.Group; isFront: boolean; baseY: number }[];
   spot: THREE.SpotLight;
   hiSpot: THREE.SpotLight;
   podGlows: THREE.Sprite[];
@@ -273,6 +273,7 @@ export interface VehicleRig {
     steer: number;
     steerNorm: number;
     wheelSpin: readonly [number, number, number, number];
+    suspensionCompression?: readonly [number, number, number, number];
     braking: boolean;
     highBeam: boolean;
     nightLights: number;
@@ -549,7 +550,7 @@ export function buildVehicleRig(car: VehicleConfig, look: VehicleLook): VehicleR
     spin.add(tMesh, rMeshWheel, dMesh, treadRing);
     pivot.add(cal);
     extGroup.add(pivot);
-    wheels.push({ pivot, spin, isFront: isF });
+    wheels.push({ pivot, spin, isFront: isF, baseY: pivot.position.y });
   }
 
   // Finalize static exterior & cab buckets
@@ -619,6 +620,7 @@ export function buildVehicleRig(car: VehicleConfig, look: VehicleLook): VehicleR
     wheels[0].pivot.rotation.y = -opts.steer;
     wheels[1].pivot.rotation.y = -opts.steer;
     for (let i = 0; i < 4; i++) {
+      wheels[i].pivot.position.y = wheels[i].baseY + (opts.suspensionCompression?.[i] ?? 0);
       wheels[i].spin.rotation.z = -opts.wheelSpin[i];
     }
 

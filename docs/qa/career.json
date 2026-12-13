@@ -1,30 +1,32 @@
 {
-  "browser": "158.0.8127.37",
+  "browser": "158.0.8127.109",
   "stage": "Custom Seed (qa-coop-cedars)",
   "seed": "qa-coop-cedars",
-  "previousPassingRun": {
-    "finishes": 2,
-    "earnedCredits": 1410,
-    "carPurchase": 1200,
-    "tests": [
-      "custom seed",
-      "same-screen map",
-      "passenger calls",
-      "recovery",
-      "two complete stages",
-      "replay camera/pause",
-      "earned purchase",
-      "car customization",
-      "reload persistence",
-      "malformed save fallback"
-    ]
-  },
-  "latestAttempt": {
-    "result": "failed",
-    "script": "scripts/career-e2e.mjs",
-    "assertion": "earned.finishes === 2",
-    "actual": 1,
-    "expected": 2,
-    "note": "The helper accepted both Results screens without checking each run's finish/DNF outcome."
-  }
+  "finishes": 2,
+  "earnedCredits": 1410,
+  "carPurchase": 1200,
+  "results": [
+    {
+      "medal": "FINISHED",
+      "time": "2:45.5",
+      "damage": "75%"
+    },
+    {
+      "medal": "FINISHED",
+      "time": "3:01.2",
+      "damage": "90%"
+    }
+  ],
+  "tests": [
+    "custom seed",
+    "same-screen map",
+    "passenger calls",
+    "recovery",
+    "two complete stages",
+    "replay camera/pause",
+    "earned purchase",
+    "car customization",
+    "reload persistence",
+    "malformed save fallback"
+  ]
 }

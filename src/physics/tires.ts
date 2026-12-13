@@ -1,14 +1,21 @@
 import type { Surface, Weather } from '../core/state';
+import { clamp, lerp } from '../core/math';
+
+export function computeOffroadBlend(absOffset: number, roadHalfWidth: number): number {
+  const t = clamp((absOffset - (roadHalfWidth - 0.15)) / 1.0, 0, 1);
+  return t * t * (3 - 2 * t);
+}
 
 export function computeSurfaceGrip(
   surface: Surface,
   weather: Weather,
-  offroad: boolean,
+  offroadAmount: number,
   inPuddle: boolean,
 ): { grip: number; rollDrag: number; looseRough: number } {
   let base = surface === 'tarmac' ? 1.18 : surface === 'gravel' ? 0.88 : 0.83;
   let rollDrag = surface === 'tarmac' ? 0.015 : surface === 'gravel' ? 0.032 : 0.038;
   let looseRough = surface === 'tarmac' ? 0.08 : surface === 'gravel' ? 0.45 : 0.55;
+  const edgeBlend = clamp(offroadAmount, 0, 1);
 
   if (weather === 'rain') {
     base *= surface === 'tarmac' ? 0.86 : 0.89;
@@ -20,11 +27,9 @@ export function computeSurfaceGrip(
     base *= 0.96; // slightly cool/damp grip
   }
 
-  if (offroad) {
-    base *= 0.66;
-    rollDrag = 0.085;
-    looseRough = 0.92;
-  }
+  base = lerp(base, base * 0.66, edgeBlend);
+  rollDrag = lerp(rollDrag, 0.085, edgeBlend);
+  looseRough = lerp(looseRough, 0.92, edgeBlend);
 
   if (inPuddle) {
     base *= 0.78;

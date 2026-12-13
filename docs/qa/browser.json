@@ -17,8 +17,8 @@
     "reload"
   ],
   "timings": {
-    "medianFrameMs": 16.700000000000728,
-    "p95FrameMs": 33.5,
+    "medianFrameMs": 16.799999999999272,
+    "p95FrameMs": 49.70000000000073,
     "frames": 45
   },
   "external": [],

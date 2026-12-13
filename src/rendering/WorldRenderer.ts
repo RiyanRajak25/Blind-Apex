@@ -13,6 +13,7 @@ import { resolveEnvLighting, SkyDome, type EnvLighting } from './SkyDome';
 import { buildWorldGeometry, type ScenerySceneObjects } from './SceneryRenderer';
 import { ParticlesSystem } from './Particles';
 import { getTextureLibrary } from './Textures';
+import { syncComposerSize } from './composerSizing';
 
 const RES_STEPS = [1.0, 0.85, 0.7, 0.6, 0.5] as const;
 
@@ -149,7 +150,7 @@ export class WorldRenderer {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     if (this.composer) {
-      this.composer.setSize(Math.round(w * dpr * scale), Math.round(h * dpr * scale));
+      syncComposerSize(this.composer, w, h, dpr * scale);
     }
   }
 

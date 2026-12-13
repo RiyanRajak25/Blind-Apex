@@ -156,6 +156,18 @@ Use the browser QA tooling for consistent screenshots and add a visual matrix fo
 
 1. Fix and regression-test Enhanced render-target sizing at DPR 1/2, including stage reloads.
 2. Add baseline screenshot/performance capture metadata and a reproducible physics telemetry scenario runner.
-3. Add failing tests demonstrating that `suspensionTravel`, road roughness, lateral load, and shared tire capacity affect simulation outputs.
+3. Add regression tests demonstrating that `suspensionTravel`, road roughness, lateral load, and shared tire capacity affect simulation outputs.
 4. Implement smooth road-edge grip, actual roughness consumption, and a calibrated combined tire-force limit before any global grip retuning.
 5. Re-capture the same visual and handling scenarios; only then set targets for the larger environment and vehicle art passes.
+
+### First-batch implementation status
+
+Implemented and verified in the current worktree:
+
+- `WorldRenderer` now synchronizes the composer's pixel ratio and logical CSS size. Unit coverage exercises DPR 1/2, recreated composers, and adaptive resolution scales without multiplying physical target dimensions twice. Physical-device GPU validation remains open.
+- Visual QA writes `docs/qa/visual-baseline.json` with browser, viewport, DPR, capture names, page errors, and a headless frame-time sample. The current 1280×720 cockpit sample measured median 16.7 ms / p95 33.6 ms; do not interpret this as hardware certification.
+- `tests/helpers/physicsScenarioRunner.ts` produces deterministic telemetry samples with generated terrain and obstacle context. New regression tests cover road-edge blending, roughness and suspension-travel response, lateral load sensitivity, and the combined tire-force bound.
+- Road roughness now informs surface grip, wheel suspension offsets, and cockpit camera shake; lateral load transfer reduces available lateral capacity; steering and longitudinal tire forces share a bounded friction circle. No fleet-wide grip retuning was applied.
+- The latest browser chain passed for Solo and Co-op paths. The two co-op career runs finished but recorded 75% and 90% damage; safer controller behavior and human handling review remain open.
+
+The broader environment/vehicle art roadmap, full four-corner contact loads, device profiling, and night/rain visibility work are still future phases.

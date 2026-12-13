@@ -1,0 +1,54 @@
+{
+  "browser": "158.0.8127.109",
+  "environment": "Headless Chrome; performance timings are not physical-device certification",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "deviceScaleFactor": 1,
+  "capturedAt": "2026-12-13T16:07:49.226Z",
+  "frameTimesDuringSoloCockpit": {
+    "frames": 90,
+    "medianFrameMs": 16.7,
+    "p95FrameMs": 33.6
+  },
+  "captures": [
+    {
+      "name": "Menu",
+      "file": "ba-01-menu.jpg"
+    },
+    {
+      "name": "Garage exterior",
+      "file": "ba-02-garage-ext.jpg"
+    },
+    {
+      "name": "Garage interior",
+      "file": "ba-03-garage-int.jpg"
+    },
+    {
+      "name": "Solo lobby",
+      "file": "ba-04-lobby.jpg"
+    },
+    {
+      "name": "Countdown",
+      "file": "ba-05-countdown.jpg"
+    },
+    {
+      "name": "Solo cockpit driving",
+      "file": "ba-06-drive-cockpit.jpg"
+    },
+    {
+      "name": "Cockpit steering left",
+      "file": "ba-06b-steer-left.jpg"
+    },
+    {
+      "name": "Solo chase driving",
+      "file": "ba-07-drive-chase.jpg"
+    },
+    {
+      "name": "Co-op night heavy rain",
+      "file": "ba-08-coop-night-rain.jpg"
+    }
+  ],
+  "pageErrors": []
+}

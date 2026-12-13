@@ -3,7 +3,7 @@ import type { HandbrakeStyle, Weather } from '../core/state';
 import type { VehicleConfig } from '../config/vehicles';
 import { roadCenterAt, RoadQuery, type RoadSample } from '../procedural/roadQuery';
 import type { TerrainField } from '../procedural/terrain';
-import { computeSurfaceGrip, pacejkaNormalized } from './tires';
+import { computeOffroadBlend, computeSurfaceGrip, pacejkaNormalized } from './tires';
 import { ObstacleHash, resolveObstacleCollisions } from './collision';
 import { applyCollisionDamage, evaluateDamageEffects } from './damage';
 
@@ -75,6 +75,10 @@ export interface CarSimState {
   roll: number;
   /** Wheel spin angles [FL, FR, RL, RR] rad */
   wheelSpin: [number, number, number, number];
+  /** Suspension compression in metres [FL, FR, RL, RR] */
+  suspensionCompression: [number, number, number, number];
+  /** Road-authored roughness at the current position, 0..1 */
+  roadRoughness: number;
   /** Structural damage 0..1 */
   damage: number;
   /** Recent impact intensity 0..1 decaying quickly */
@@ -122,6 +126,8 @@ export function createCarSim(roadQuery: RoadQuery, car: VehicleConfig): CarSimSt
     pitch: start.slope,
     roll: 0,
     wheelSpin: [0, 0, 0, 0],
+    suspensionCompression: [0, 0, 0, 0],
+    roadRoughness: 0,
     damage: 0,
     impact: 0,
     hitCooldown: 0,
@@ -142,6 +148,7 @@ export function cloneCarSim(s: CarSimState): CarSimState {
   return {
     ...s,
     wheelSpin: [...s.wheelSpin] as [number, number, number, number],
+    suspensionCompression: [...s.suspensionCompression] as [number, number, number, number],
   };
 }
 
@@ -168,6 +175,13 @@ export function interpolateCarSim(a: CarSimState, b: CarSimState, alpha: number)
       lerp(a.wheelSpin[2], b.wheelSpin[2], t),
       lerp(a.wheelSpin[3], b.wheelSpin[3], t),
     ],
+    suspensionCompression: [
+      lerp(a.suspensionCompression[0], b.suspensionCompression[0], t),
+      lerp(a.suspensionCompression[1], b.suspensionCompression[1], t),
+      lerp(a.suspensionCompression[2], b.suspensionCompression[2], t),
+      lerp(a.suspensionCompression[3], b.suspensionCompression[3], t),
+    ],
+    roadRoughness: lerp(a.roadRoughness, b.roadRoughness, t),
   };
 }
 
@@ -193,6 +207,8 @@ export function recoverCarSim(
   state.air = 0;
   state.pitch = pt.slope;
   state.roll = 0;
+  state.suspensionCompression = [0, 0, 0, 0];
+  state.roadRoughness = roadQuery.refine(pt.x, pt.z, Math.round(safeS / roadQuery.road.ds)).rough;
   state.s = safeS;
   state.offset = 0;
   state.hint = Math.round(safeS / roadQuery.road.ds);
@@ -213,15 +229,99 @@ export interface StepContext {
   tuning?: PhysicsTuning;
 }
 
+export interface PhysicsTelemetry {
+  speedMps: number;
+  longitudinalAccelerationG: number;
+  lateralAccelerationG: number;
+  yawRate: number;
+  slipAngle: number;
+  steeringAngle: number;
+  gear: number;
+  rpm: number;
+  tireLongitudinalForce: number;
+  tireLateralForce: number;
+  combinedTireUse: number;
+  normalLoad: number;
+  lateralLoadTransfer: number;
+  suspensionCompression: number;
+  roadOffset: number;
+  roadRoughness: number;
+  surfaceRoughness: number;
+  surfaceGrip: number;
+  offroadBlend: number;
+  surface: StepContext['roadQuery']['road']['baseSurface'];
+  weather: StepContext['weather'];
+  airborne: boolean;
+  collisionImpulse: number;
+  damage: number;
+}
+
+export function createPhysicsTelemetry(): PhysicsTelemetry {
+  return {
+    speedMps: 0,
+    longitudinalAccelerationG: 0,
+    lateralAccelerationG: 0,
+    yawRate: 0,
+    slipAngle: 0,
+    steeringAngle: 0,
+    gear: 1,
+    rpm: 0,
+    tireLongitudinalForce: 0,
+    tireLateralForce: 0,
+    combinedTireUse: 0,
+    normalLoad: 0,
+    lateralLoadTransfer: 0,
+    suspensionCompression: 0,
+    roadOffset: 0,
+    roadRoughness: 0,
+    surfaceRoughness: 0,
+    surfaceGrip: 0,
+    offroadBlend: 0,
+    surface: 'gravel',
+    weather: 'clear',
+    airborne: false,
+    collisionImpulse: 0,
+    damage: 0,
+  };
+}
+
 export function stepCarSim(
   state: CarSimState,
   inp: DriverInput,
   ctx: StepContext,
   dt = FIXED_DT,
+  telemetry?: PhysicsTelemetry,
 ): void {
   const { car, roadQuery } = ctx;
   const tune = ctx.tuning ?? DEFAULT_TUNING;
   const rd = roadQuery.road;
+  if (telemetry) {
+    telemetry.speedMps = Math.hypot(state.u, state.v);
+    telemetry.longitudinalAccelerationG = 0;
+    telemetry.lateralAccelerationG = 0;
+    telemetry.yawRate = state.r;
+    telemetry.slipAngle = Math.atan2(state.v, Math.max(0.1, Math.abs(state.u)));
+    telemetry.steeringAngle = state.steer;
+    telemetry.gear = state.gear;
+    telemetry.rpm = state.rpm;
+    telemetry.tireLongitudinalForce = 0;
+    telemetry.tireLateralForce = 0;
+    telemetry.combinedTireUse = 0;
+    telemetry.normalLoad = 0;
+    telemetry.lateralLoadTransfer = 0;
+    telemetry.suspensionCompression =
+      state.suspensionCompression.reduce((sum, value) => sum + value, 0) / 4;
+    telemetry.roadOffset = state.offset;
+    telemetry.roadRoughness = state.roadRoughness;
+    telemetry.surfaceRoughness = state.roadRoughness;
+    telemetry.surfaceGrip = 0;
+    telemetry.offroadBlend = 0;
+    telemetry.surface = rd.baseSurface;
+    telemetry.weather = ctx.weather;
+    telemetry.airborne = state.air > 0.06;
+    telemetry.collisionImpulse = state.impact;
+    telemetry.damage = state.damage;
+  }
 
   state.impact = Math.max(0, state.impact - dt * 2.4);
   state.hitCooldown = Math.max(0, state.hitCooldown - dt);
@@ -257,6 +357,8 @@ export function stepCarSim(
   const absD = Math.abs(rq.d);
   const offroad = absD > rq.e + 0.38;
   state.offroad = offroad;
+  state.roadRoughness = rq.rough;
+  const offroadBlend = computeOffroadBlend(absD, rq.e);
 
   // Determine exact ground height under tires (road + bank transitioning smoothly to terrain)
   let groundY = rq.surfaceY;
@@ -280,7 +382,16 @@ export function stepCarSim(
 
   // Surface + Damage parameters
   const dmgFx = evaluateDamageEffects(state.damage);
-  const surf = computeSurfaceGrip(rq.surface, ctx.weather, offroad, inPuddle);
+  const surf = computeSurfaceGrip(rq.surface, ctx.weather, offroadBlend, inPuddle);
+  const roughness = clamp(rq.rough * 0.65 + surf.looseRough * 0.35, 0, 1);
+  if (telemetry) {
+    telemetry.roadOffset = rq.d;
+    telemetry.roadRoughness = rq.rough;
+    telemetry.surfaceRoughness = roughness;
+    telemetry.offroadBlend = offroadBlend;
+    telemetry.surface = rq.surface;
+    telemetry.weather = ctx.weather;
+  }
 
   // Speed-sensitive steering lock + input smoothing (progressive high-speed calm)
   const speedAbs = Math.abs(state.u);
@@ -389,11 +500,18 @@ export function stepCarSim(
 
     // Tire & drivetrain forces on ground
     const normalLoad = clamp(1.0 + aeroDown / 12, 0.35, 1.85);
+    const suspensionTravel = clamp(car.suspensionTravel, 0.12, 0.5);
+    const roughGripScale = clamp(
+      1 - roughness * (0.04 + (0.035 * 0.22) / suspensionTravel),
+      0.88,
+      1,
+    );
     const totalGrip =
       surf.grip *
       (lerp(car.grip, car.highSpeedGrip, clamp(speedAbs / 55, 0, 1))) *
       dmgFx.gripScale *
-      tune.gripMul;
+      tune.gripMul *
+      roughGripScale;
 
     // Torque curve across RPM band
     const rpmFrac = clamp(state.rpm / car.audio.redlineRpm, 0, 1);
@@ -422,9 +540,18 @@ export function stepCarSim(
     let fx = clamp(driveForce - brakeForce - engineBrake, -maxLongTireForce, maxLongTireForce);
     const totalFx = fx + slopeGravity - aeroDrag * Math.sign(state.u) - rollResist;
 
-    // Friction circle remaining lateral capacity
-    const tractionUsage = clamp(Math.abs(fx) / Math.max(1, maxLongTireForce), 0, 0.85);
-    const latCircle = Math.sqrt(Math.max(0.28, 1 - tractionUsage * tractionUsage));
+    // Lateral weight transfer reduces axle capacity through tire load sensitivity.
+    const lateralAccelEstimateG = clamp((state.u * state.r) / 9.81, -2, 2);
+    const lateralLoadTransfer = clamp(
+      (Math.abs(lateralAccelEstimateG) * 0.18) / Math.max(0.6, car.trackWidth),
+      0,
+      0.38,
+    );
+    const lateralLoadScale = 1 - lateralLoadTransfer * 0.18;
+
+    // Longitudinal and lateral tire forces share one bounded friction circle.
+    const tractionUsage = clamp(Math.abs(fx) / Math.max(1, maxLongTireForce), 0, 1);
+    const latCircle = Math.sqrt(Math.max(0, 1 - tractionUsage * tractionUsage));
 
     // Slip angles & bicycle lateral forces (front & rear axle)
     const lf = 1.28;
@@ -449,15 +576,49 @@ export function stepCarSim(
 
     // Drivetrain bias affects rear oversteer / front understeer
     const rearDriveBias = car.drive === 'RWD' ? 0.12 * inp.throttle : car.drive === 'FWD' ? -0.05 : 0.03 * inp.throttle;
-    const frontLatMax = car.massKg * 9.81 * totalGrip * wFront * normalLoad * latCircle * 1.25;
+    const frontLatMax =
+      car.massKg * 9.81 * totalGrip * wFront * normalLoad * latCircle * lateralLoadScale * 1.25;
     const hbGrip = inp.handbrake ? (ctx.hbStyle === 'fullspin' ? 0.24 : 0.36) : 1.0;
     const driftMul = (1.0 / Math.sqrt(Math.max(0.75, car.driftFactor))) * tune.driftGripMul * (1 - rearDriveBias);
-    const rearLatMax = car.massKg * 9.81 * totalGrip * wRear * normalLoad * latCircle * hbGrip * driftMul * 1.08;
+    const rearLatMax =
+      car.massKg *
+      9.81 *
+      totalGrip *
+      wRear *
+      normalLoad *
+      latCircle *
+      lateralLoadScale *
+      hbGrip *
+      driftMul *
+      1.08;
 
     const stiffnessF = 6.2 * car.steering;
     const stiffnessR = 4.6 * car.stability;
-    const fyF = -pacejkaNormalized(alphaFront, stiffnessF) * frontLatMax;
-    const fyR = -pacejkaNormalized(alphaRear, stiffnessR) * rearLatMax;
+    const rawFyF = -pacejkaNormalized(alphaFront, stiffnessF) * frontLatMax;
+    const rawFyR = -pacejkaNormalized(alphaRear, stiffnessR) * rearLatMax;
+    const rawLateralDemand = Math.abs(rawFyF) + Math.abs(rawFyR);
+    const lateralCapacity = maxLongTireForce * latCircle;
+    const lateralForceScale = Math.min(1, lateralCapacity / Math.max(1, rawLateralDemand));
+    const fyF = rawFyF * lateralForceScale;
+    const fyR = rawFyR * lateralForceScale;
+    const tireLateralDemand = Math.abs(fyF) + Math.abs(fyR);
+
+    if (telemetry) {
+      telemetry.longitudinalAccelerationG = totalFx / car.massKg / 9.81;
+      telemetry.tireLongitudinalForce = fx;
+      telemetry.tireLateralForce = tireLateralDemand;
+      telemetry.combinedTireUse =
+        Math.hypot(Math.abs(fx), tireLateralDemand) / Math.max(1, maxLongTireForce);
+      telemetry.normalLoad = car.massKg * 9.81 * normalLoad;
+      telemetry.lateralLoadTransfer = lateralLoadTransfer;
+      telemetry.roadOffset = rq.d;
+      telemetry.roadRoughness = rq.rough;
+      telemetry.surfaceRoughness = roughness;
+      telemetry.surfaceGrip = totalGrip;
+      telemetry.offroadBlend = offroadBlend;
+      telemetry.surface = rq.surface;
+      telemetry.weather = ctx.weather;
+    }
 
     // Road banking lateral gravity + normal traction
     const sideDot = -sinH * rq.fx + cosH * rq.fz;
@@ -475,6 +636,7 @@ export function stepCarSim(
 
     // World-space force integration (eliminates double-Coriolis frame error cleanly)
     const fyBody = fyF * Math.cos(state.steer) + fyR + bankLateralForce;
+    if (telemetry) telemetry.lateralAccelerationG = fyBody / car.massKg / 9.81;
     const izz = car.massKg * 1.9;
     const alphaYaw = torqueYaw / izz;
 
@@ -546,6 +708,28 @@ export function stepCarSim(
     const targetRoll = clamp((ay / 9.81) * 0.068 - rq.bank * 0.85, -0.14, 0.14);
     state.pitch = lerp(state.pitch, targetPitch, Math.min(1, dt * 11));
     state.roll = lerp(state.roll, targetRoll, Math.min(1, dt * 12));
+
+    const roughBump = roughness * clamp(speedAbs / 28, 0, 1) * suspensionTravel * 0.28;
+    const frontTransfer = clamp(-longAccelG, -1, 1) * suspensionTravel * 0.08;
+    const sideTransfer = clamp(lateralAccelEstimateG, -1, 1) * car.trackWidth * 0.035;
+    const suspensionTargets = [
+      roughBump + frontTransfer + sideTransfer,
+      roughBump + frontTransfer - sideTransfer,
+      roughBump - frontTransfer + sideTransfer,
+      roughBump - frontTransfer - sideTransfer,
+    ];
+    const suspensionResponse = Math.min(
+      1,
+      dt * clamp(10 * Math.sqrt(0.22 / suspensionTravel), 7, 18),
+    );
+    for (let i = 0; i < state.suspensionCompression.length; i++) {
+      const target = clamp(suspensionTargets[i], 0, suspensionTravel);
+      state.suspensionCompression[i] = lerp(
+        state.suspensionCompression[i],
+        target,
+        suspensionResponse,
+      );
+    }
   }
 
   // Advance wheel spins visually
@@ -560,5 +744,18 @@ export function stepCarSim(
   // Check flying finish crossing (only when traveling forward past finishS)
   if (!state.finished && !state.dnf && state.s >= rd.finishS - 0.5 && Math.abs(rq.d) <= rq.e + 6) {
     state.finished = true;
+  }
+  if (telemetry) {
+    telemetry.speedMps = Math.hypot(state.u, state.v);
+    telemetry.yawRate = state.r;
+    telemetry.slipAngle = Math.atan2(state.v, Math.max(0.1, Math.abs(state.u)));
+    telemetry.steeringAngle = state.steer;
+    telemetry.gear = state.gear;
+    telemetry.rpm = state.rpm;
+    telemetry.suspensionCompression =
+      state.suspensionCompression.reduce((sum, value) => sum + value, 0) / 4;
+    telemetry.airborne = state.air > 0.06;
+    telemetry.collisionImpulse = state.impact;
+    telemetry.damage = state.damage;
   }
 }
