@@ -1,0 +1,26 @@
+{
+  "browser": "158.0.8127.109",
+  "viewport": [
+    1000,
+    640
+  ],
+  "headless": true,
+  "requests": 6,
+  "tests": [
+    "nested-path iframe",
+    "fresh launch",
+    "4-camera cycle (Cockpit/Hood/Bumper/Chase)",
+    "keyboard acceleration",
+    "pause",
+    "resume",
+    "offline recovery",
+    "reload"
+  ],
+  "timings": {
+    "medianFrameMs": 16.700000000000728,
+    "p95FrameMs": 33.5,
+    "frames": 45
+  },
+  "external": [],
+  "errors": []
+}

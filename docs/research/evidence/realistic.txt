@@ -1,0 +1,94 @@
+0:00.0
+GET READY
+DAMAGE
+Resolution 100%
+Quality Very low · Auto
+QE look · R reset (+5 s) · Esc pause
+1
+0
+KM/H
+BACK
+HOW TO PLAY
+CONTROLS
+CASUAL NOTES
+REALISTIC NOTES
+CREDITS
+
+You can't see past the next bend, so the co-driver tells the driver what's coming, one note at a time. In the realistic call style (Settings, Co-driver, Call style) every note uses the same words in the same order: which way, how sharp, anything special about it, and how far to the next one.
+
+ONE NOTE, WORD BY WORD
+
+Left
+DIRECTION
+4
+GRADE
+tightens
+MODIFIER
+100
+DISTANCE
+
+A left-hand bend of grade 4 that gets sharper on the way round, then 100 metres of road before the next note. On screen it shows as L4 with tightens · 100 under it.
+
+GRADE: HOW SHARP THE BEND IS
+
+The lower the number, the tighter the bend and the slower you take it. The speeds are only a rough guide: a bit more on tarmac, less in the wet or in a slower car. On screen each note is shown in its grade's colour.
+
+HP
+Hairpin. Nearly a U-turn. Brake hard, about 40 km/h. Pull the handbrake to swing the car round.
+1
+Very tight. About 50 km/h.
+2
+Tight. About 60 km/h.
+3
+Medium. About 75 km/h.
+4
+Medium-fast. About 90 km/h.
+5
+Fast. A small lift, about 115 km/h.
+6
+Nearly flat out. About 140 km/h.
+
+WORDS THAT CHANGE A NOTE
+
+tightens
+The bend gets sharper as you go round. Turn in slower than the grade suggests.
+opens
+The bend gets wider on the way out. You can get back on the power early.
+long
+The bend keeps turning for a long time: well past a right angle, or for over 100 m. Don't straighten up too soon.
+into
+Comes straight after the note before, with no straight in between, as in right 3 into left 2. Set the car up for both.
+caution !
+A slow bend (2 or tighter) at the end of a long straight, so you'll be arriving fast. Brake earlier than you think. Written as ! in front of the note.
+over crest
+The road goes over a rise and you can't see what's behind it. Keep the car straight over the top and trust the next note.
+jump
+The car leaves the ground. Arrive straight and steady; you can't steer or brake in the air.
+don't cut
+Only from a friend as co-driver: stay off the inside of the bend.
+
+DISTANCE
+
+The number at the end is how much road there is before the next note, in metres: 30, 50, 80, 100, 150, 200 and so on, rounded down. No number means the next note follows straight away (into). The last note ends with to finish.
+
+CALLS ON TOP OF THE NOTES
+
+Caution!
+Something dangerous ahead. Slow down and be careful.
+Brake!
+Brake now, you're too fast for what's coming.
+Slow down
+Ease off, you're pushing too hard.
+Flat out
+Nothing to slow down for. Full throttle.
+
+WHEN NOTES ARE CALLED
+
+Practice
+The robot co-driver reads each note a few seconds before you reach it, earlier the faster you're going. The first note comes before the start.
+With a friend
+The co-driver reads the road off the live map, where distances are marked every 50 m, and calls each note out loud. On a second device they can also send the next note to the driver's screen with Call next note (Enter, or ✕/A on a controller), or use the quick calls.
+
+CO-DRIVING TIPS
+
+Call the next note as the driver turns into the current bend, so there's time to brake for it. Don't read too far ahead: nobody remembers three notes at once. The exception is into, which is read together with the note before it. Use the same words in the same order every time, so the driver doesn't have to think.

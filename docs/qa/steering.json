@@ -1,0 +1,10 @@
+{
+  "left": {
+    "speed": "41",
+    "transform": "matrix(-1, 0, 0, 1, 0, 0)"
+  },
+  "right": {
+    "speed": "40",
+    "transform": "matrix(-1, 0, 0, 1, 0, 0)"
+  }
+}

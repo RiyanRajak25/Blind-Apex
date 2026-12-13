@@ -1,0 +1,32 @@
+{
+  "assets": [
+    {
+      "group": "Roads, terrain, biomes, PBR textures, GLSL shaders, 10 vehicle meshes, 3D cockpit + IK crew, UI, EngineDSP synthesizer & foley",
+      "creator": "Blind Apex Rally project",
+      "source": "src/",
+      "distribution": "Original project-authored runtime content"
+    },
+    {
+      "group": "3D Renderer, Post-processing & Geometry utilities",
+      "creator": "Three.js authors",
+      "source": "https://github.com/mrdoob/three.js",
+      "license": "MIT",
+      "licenseFile": "licenses/three.txt",
+      "modifications": "Tree-shaken and bundled inside dist/assets/"
+    },
+    {
+      "group": "Storefront cover artwork & gameplay preview videos",
+      "creator": "Blind Apex Rally project",
+      "source": "Local Chromium production capture encoded via FFmpeg",
+      "distribution": "Submission assets in release/submission/ (outside game archive)"
+    },
+    {
+      "group": "Co-driver English phrase atlas",
+      "modifications": "Normalized, silence-trimmed, and packed into mono WAV + cue timestamps",
+      "creator": "Blind Apex Rally project",
+      "source": "src/voice-assets/calls.wav",
+      "generator": "eSpeak NG, @echogarden/espeak-ng-emscripten 0.3.5",
+      "license": "Generated PCM audio of original project text; GPL-3.0 synthesizer runs only at build/dev time outside distribution"
+    }
+  ]
+}

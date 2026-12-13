@@ -1,0 +1,28 @@
+BACK
+GARAGE
+0
+credits
+0
+gems. Get more
++
+DONE
+CUSTOMIZE
+
+KESTREL R4
+
+Paint
+Finish
+Livery
+Number
+Rims
+Lamps
+EACH COLOUR
+400
+credits
+20
+gems
+Original
+
+The car's own colour.
+
+Everything on it is yours.

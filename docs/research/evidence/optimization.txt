@@ -1,0 +1,44 @@
+0:00.0
+GET READY
+DAMAGE
+Resolution 100%
+Quality Very low · Auto
+QE look · R reset (+5 s) · Esc pause
+1
+0
+KM/H
+BACK
+SETTINGS
+CAMERA
+CONTROLS
+GRAPHICS
+OPTIMIZATION
+AUDIO
+CO-DRIVER
+
+Each option trades a little picture quality for a smoother frame rate. Savings are each option's share of a frame, measured on a MacBook with an M3 at the highest settings, and they overlap a little.
+
+AUTO OPTIMIZE
+ON
+TURN ALL OFF
+
+Auto optimize: when frames run slow, the game switches on the options below one at a time, the ones you're least likely to notice first, and only lowers the resolution after that. Whatever it switches on is marked Auto and stays on until you reload the game. With Auto quality on (Graphics tab), Auto quality does this job instead.
+
+No contact shading
+Realistic graphics only. Turns off the soft shading in creases, under trees and where things meet. Saves about 20%, the biggest single saving
+Lower resolution
+Both looks, on sharp screens like a MacBook's. Draws 1.25 pixels per point instead of 1.5, so the picture is a little softer. Saves about 20%. No effect on other screens
+Less grass
+Both looks. Grass not as thick and not drawn as far out. Saves about 5 to 10%
+Detailed trees closer in
+Realistic graphics only. Full 3D trees out to about 45 m instead of 65 m, with the flat distant trees taking over sooner. Saves about 10%
+Lighter shadows
+Realistic graphics only. Shadows drawn at half the detail, so their edges are softer. Saves about 5 to 9%
+No light shafts
+Realistic graphics only. No sunbeams through the trees. Saves about 6% while the sun is on screen
+Lighter glow
+Realistic graphics only. The glow round the sun and bright lights is worked out at half resolution. Saves about 3%
+No edge smoothing
+Realistic graphics only. Edges look more jagged. Saves about 3%
+
+Version 9d0c52c · built Nov 29, 2026

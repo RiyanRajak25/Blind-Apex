@@ -1,0 +1,19 @@
+{
+  "browser": "158.0.8127.109",
+  "tests": [
+    "Performance and Enhanced selection",
+    "FOV and graphic preference persisted after reload",
+    "Camera cycled Cockpit -> Hood -> Bumper -> Chase -> Cockpit cleanly during racing",
+    "Simulated document-hidden event paused driving; explicit resume restored racing",
+    "Five stage restarts returned to racing"
+  ],
+  "postGcHeapBytes": [
+    10607228,
+    11039940,
+    11532696,
+    11599972,
+    11719596
+  ],
+  "errors": [],
+  "caveat": "Post-GC values cover V8 heap only; five samples do not establish a long-run memory bound."
+}

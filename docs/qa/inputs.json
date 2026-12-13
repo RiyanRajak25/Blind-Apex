@@ -1,0 +1,11 @@
+{
+  "browser": "158.0.8127.109",
+  "tests": [
+    "landscape phone viewport",
+    "simultaneous throttle + steering touch contacts",
+    "touch release and pause",
+    "emulated standard-mapping analog throttle",
+    "emulated pad disconnect"
+  ],
+  "hardwareTested": false
+}

@@ -1,0 +1,34 @@
+0:00.0
+GET READY
+DAMAGE
+Resolution 100%
+Quality Very low · Auto
+QE look · R reset (+5 s) · Esc pause
+1
+0
+KM/H
+BACK
+SETTINGS
+CAMERA
+CONTROLS
+GRAPHICS
+OPTIMIZATION
+AUDIO
+CO-DRIVER
+Spoken callouts
+The co-driver reads each note out loud
+Call style
+REALISTIC
+CASUAL
+Realistic: real rally pacenotes, a direction and a grade from hairpin and 1 (tightest) to 6 (almost straight), then how far it is from the end of that corner to the next call. Casual: plain words, like "medium left, then sharp right", and no distances
+Call timing
+EARLIER
+NORMAL
+LATER
+Practice mode. When the co-driver starts each call: on Normal about 2.5 seconds before you'd need to start braking for the corner (or reach it, if it needs no braking), 4 seconds on Earlier. On Later he tells you about each corner as it comes up right in front of you, whatever braking it needs, so you'll have to brake for tight ones on sight. He calls one corner at a time, as you finish the one before, and only reads two together when the second follows straight on
+Callout slips
+Each note also appears as a slip on the driver's screen
+Practice map
+A route map on the driver's screen
+
+Version 9d0c52c · built Nov 29, 2026

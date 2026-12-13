@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.npm-cache/
+docs/qa/footage/
+docs/qa/*.png
+release/*.zip
+release/submission/*.mp4
+release/submission/*.png
+*.tsbuildinfo
+

@@ -1,0 +1,72 @@
+0:00.0
+GET READY
+DAMAGE
+Resolution 100%
+Quality Very low · Auto
+QE look · R reset (+5 s) · Esc pause
+1
+0
+KM/H
+BACK
+HOW TO PLAY
+CONTROLS
+CASUAL NOTES
+REALISTIC NOTES
+CREDITS
+
+You can't see past the next bend, so the co-driver tells the driver what's coming, one bend at a time. In the casual call style (the default; Settings, Co-driver, Call style) each bend is said in plain words: how sharp, which way, then anything special about it.
+
+ONE CALL, WORD BY WORD
+
+medium
+HOW SHARP
+left
+DIRECTION
+gets tighter
+EXTRA
+
+A medium left-hand bend that gets sharper on the way round. On screen it shows as Medium left with gets tighter under it.
+
+HOW SHARP THE BEND IS
+
+Seven words, from the slowest bend to the fastest. Each one is a grade in the realistic notes, shown in the same colour. The speeds are only a rough guide: a bit more on tarmac, less in the wet or in a slower car.
+
+hairpin
+Nearly a U-turn. Brake hard, about 40 km/h. Pull the handbrake to swing the car round.
+sharp
+Very tight. About 50 km/h.
+tight
+About 60 km/h.
+medium
+About 75 km/h.
+fast
+About 90 km/h.
+easy
+A small lift, about 115 km/h.
+slight
+Nearly flat out, about 140 km/h.
+
+WORDS THAT CHANGE A CALL
+
+gets tighter
+The bend gets sharper as you go round. Turn in slower than the word suggests.
+opens up
+The bend gets wider on the way out. You can get back on the power early.
+long one
+The bend keeps turning for a long time: well past a right angle, or for over 100 m. Don't straighten up too soon.
+then
+Comes right after the bend before, as in fast right, then tight left. Set the car up for both.
+careful
+A slow bend (tight or sharper) at the end of a long straight, so you'll be arriving fast. Brake earlier than you think. Said first, as in careful, hairpin left.
+over the crest
+On its own: the road goes over a rise and you can't see what's behind it. After a bend (medium right, over the crest): the bend goes over the top. Keep the car straight over the top and trust the next call.
+jump
+The car leaves the ground. Arrive straight and steady; you can't steer or brake in the air.
+
+NO DISTANCES
+
+Casual calls never say how far it is to the next bend. Each call comes when it's time to get ready for that bend instead. In practice, Call timing (Settings, Co-driver) moves the calls earlier or later.
+
+WITH A FRIEND
+
+The pacenote book and the live map on the co-driver's screen always show the realistic notes (see Realistic notes). Call next note sends each one to the driver in the call style picked in the co-driver's Settings. The quick calls and shouts like Brake! are the same in both styles.

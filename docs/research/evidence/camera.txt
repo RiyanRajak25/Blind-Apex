@@ -1,0 +1,9 @@
+0:00.0
+GET READY
+DAMAGE
+Resolution 100%
+Quality Very low · Auto
+QE look · R reset (+5 s) · Esc pause
+1
+0
+KM/H

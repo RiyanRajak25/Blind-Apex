@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c110f" />
+    <title>BLIND APEX — Rally</title>
+    <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
+  </head>
+  <body data-state="boot">
+    <canvas id="world" aria-label="3D Rally Stage"></canvas>
+    <div id="shade"></div>
+
+    <!-- Persistent Top Bar for Menus -->
+    <header id="topBar">
+      <button id="brandBtn" class="brand-btn" aria-label="Main Menu">
+        <span class="badge-dot"></span>
+        <span>BLIND APEX <em>RALLY</em></span>
+      </button>
+      <div id="walletPill" class="wallet-pill">
+        <span class="cr-icon">C</span>
+        <b id="wallet">0 CR</b>
+      </div>
+    </header>
+
+    <!-- Loading Overlay -->
+    <section id="loadingOverlay" class="loading-overlay">
+      <div class="loading-box">
+        <div class="hazard-bar"></div>
+        <h2 id="loadingText">Preparing stage…</h2>
+        <p class="muted">Compiling shaders & generating road corridor</p>
+      </div>
+    </section>
+
+    <!-- Main Menu Hub -->
+    <main id="menuScreen" class="screen menu-hub" hidden>
+      <div class="menu-stack">
+        <div class="title-lockup">
+          <h1>BLIND APEX<br /><span>RALLY</span></h1>
+          <p class="tagline">
+            One of you drives. One of you reads the notes.<br />
+            The forest hides everything past the next bend.
+          </p>
+        </div>
+
+        <nav class="hub-nav">
+          <button id="quick" class="hub-btn primary" data-act="quick">
+            <strong>QUICK DRIVE</strong>
+            <small id="quickSub">Immediate launch · Alder Run · Cinder S</small>
+          </button>
+          <button id="menuPlay" class="hub-btn" data-act="play">
+            <strong>PLAY</strong>
+            <small>Solo rally or local same-screen co-driver</small>
+          </button>
+          <button id="menuGarage" class="hub-btn" data-act="garage">
+            <strong>GARAGE</strong>
+            <small id="menuCarLabel">Your car: Cinder S · Unlock & customize 10 vehicles</small>
+          </button>
+          <button id="menuHowto" class="hub-btn" data-act="howto">
+            <strong>HOW TO PLAY</strong>
+            <small>Driving controls, physics tips & pacenotes guide</small>
+          </button>
+          <button id="menuSettings" class="hub-btn" data-act="settings">
+            <strong>SETTINGS</strong>
+            <small>Camera, controls, graphics tier, audio & co-driver</small>
+          </button>
+        </nav>
+      </div>
+      <div class="version-foot">BLIND APEX RALLY · Offline Standalone · Fixed 120Hz Physics</div>
+    </main>
+
+    <!-- Crew Mode Selector -->
+    <section id="modeScreen" class="screen modal-wrap" hidden>
+      <div class="panel narrow">
+        <div class="hazard-bar"></div>
+        <div class="panel-head">
+          <button class="back-btn" data-act="home">&lt; BACK</button>
+          <h2>WHO'S IN THE CAR?</h2>
+        </div>
+        <div class="mode-list">
+          <button class="mode-card" data-act="mode-solo">
+            <span class="eyebrow">1 PLAYER</span>
+            <strong>SOLO RALLY</strong>
+            <small>Drive timed stages & chase medals. An AI co-driver reads every bend ahead.</small>
+          </button>
+          <button class="mode-card" data-act="mode-coop">
+            <span class="eyebrow">2 PLAYERS · 1 SCREEN</span>
+            <strong>SAME-SCREEN CO-OP</strong>
+            <small>One drives, the passenger reads an interactive live roadbook map and calls the corners.</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage Lobby & Custom Generator -->
+    <section id="lobbyScreen" class="screen modal-wrap" hidden>
+      <div class="panel wide">
+        <div class="hazard-bar"></div>
+        <div class="panel-head">
+          <button class="back-btn" data-act="back-mode">&lt; BACK</button>
+          <h2>PICK A STAGE</h2>
+          <div class="head-tabs">
+            <button id="tabCurated" class="chip active">CURATED (16)</button>
+            <button id="tabCustom" class="chip">CUSTOM SEED</button>
+            <span id="lobbyModeBadge" class="mode-tag">SOLO</span>
+          </div>
+        </div>
+
+        <div class="lobby-grid">
+          <div id="stageList" class="stage-list"></div>
+
+          <div id="customPanel" class="custom-panel" hidden>
+            <label>Custom Seed <input id="seed" type="text" value="777" maxlength="24" /></label>
+            <label>Stage Mode
+              <select id="mode">
+                <option value="solo">Solo Rally (AI Co-driver)</option>
+                <option value="coop">Same-Screen Co-op (Live Tablet)</option>
+              </select>
+            </label>
+            <label>Length <b id="custLenVal">3.2 km</b>
+              <input id="custLen" type="range" min="1600" max="6000" step="200" value="3200" />
+            </label>
+            <label>Corner Mix
+              <select id="custMix">
+                <option value="flowing">Flowing Sweepers</option>
+                <option value="mixed" selected>Mixed Rally</option>
+                <option value="technical">Technical Bends</option>
+                <option value="hairpins">Mountain Hairpins</option>
+              </select>
+            </label>
+            <label>Surface
+              <select id="custSurf">
+                <option value="gravel" selected>Gravel</option>
+                <option value="tarmac">Tarmac</option>
+                <option value="dirt">Forest Dirt</option>
+              </select>
+            </label>
+            <label>Biome
+              <select id="custBiome">
+                <option value="forest" selected>Conifer Forest</option>
+                <option value="mountain">Mountain Canyon</option>
+                <option value="country">Hedged Lanes</option>
+                <option value="redwood">Giant Redwoods</option>
+                <option value="alpine">Alpine Summit</option>
+              </select>
+            </label>
+            <label class="chk"><input id="custRev" type="checkbox" /> Reverse stage direction</label>
+          </div>
+
+          <div class="stage-detail">
+            <canvas id="stagePreviewCanvas" width="460" height="190"></canvas>
+            <div class="detail-title">
+              <h3 id="detName">Alder Run</h3>
+              <p id="detSub" class="muted"></p>
+            </div>
+            <div class="stat-cards">
+              <div><b id="detLen">2.6 km</b><small>LENGTH</small></div>
+              <div><b id="detNotes">21</b><small>NOTES</small></div>
+              <div><b id="detHairpins">0</b><small>HAIRPINS</small></div>
+              <div><b id="detSurface">Gravel</b><small>SURFACE</small></div>
+              <div><b id="detCond">Clear</b><small>CONDITIONS</small></div>
+              <div><b id="detBest">—</b><small>YOUR BEST</small></div>
+            </div>
+            <div class="cond-bar">
+              <span class="eyebrow">CONDITIONS OVERRIDE</span>
+              <div id="condChips" class="chip-row"></div>
+              <label class="chk"><input id="heavyRainChk" type="checkbox" /> Heavy rain downpour &amp; wipers</label>
+            </div>
+            <div class="car-strip-inline">
+              <div>
+                <span class="eyebrow">VEHICLE</span>
+                <b id="lobCarName">Cinder S</b> <small id="lobCarSpec" class="muted"></small>
+              </div>
+              <button class="chip" data-act="garage">CHANGE</button>
+            </div>
+            <button id="startStageBtn" class="cta-orange" data-act="drive">START STAGE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Orbit Garage & Customizer -->
+    <section id="garageScreen" class="screen garage-wrap" hidden>
+      <div class="garage-top">
+        <button class="back-btn" data-act="home">&lt; BACK</button>
+        <h2>GARAGE</h2>
+        <span class="muted">Drag to orbit · Scroll to zoom</span>
+      </div>
+
+      <aside class="garage-panel">
+        <div class="hazard-bar"></div>
+        <div id="carInfoView">
+          <div class="car-title-row">
+            <h3 id="garCarName">Cinder S</h3>
+            <span id="garCarDrive" class="eyebrow">AWD</span>
+          </div>
+          <p id="garCarDesc" class="muted"></p>
+          <div class="kpi-row">
+            <div><b id="garKw">165 kW</b><small>POWER</small></div>
+            <div><b id="garKg">1240 kg</b><small>WEIGHT</small></div>
+            <div><b id="garTop">209 km/h</b><small>TOP SPEED</small></div>
+            <div><b id="garZero">4.3 s</b><small>0-100 KM/H</small></div>
+          </div>
+          <div id="garBars" class="stat-bars"></div>
+          <div class="gar-actions">
+            <button id="garBuyBtn" class="cta-orange" data-act="buy">IN USE</button>
+            <button id="garCustBtn" class="chip" data-act="customize">CUSTOMIZE</button>
+          </div>
+          <div class="gar-cam-row">
+            <button id="garOutBtn" class="chip active">OUTSIDE</button>
+            <button id="garInBtn" class="chip">INSIDE</button>
+            <button id="garRevBtn" class="chip">REV IT</button>
+            <button id="garNextBtn" class="chip" data-act="nextcar">NEXT ▶</button>
+          </div>
+        </div>
+
+        <div id="custView" hidden>
+          <div class="car-title-row">
+            <button id="custDoneBtn" class="back-btn">&lt; DONE</button>
+            <h3>CUSTOMIZE</h3>
+          </div>
+          <div id="custTabs" class="chip-row"></div>
+          <div id="custBody" class="cust-body"></div>
+        </div>
+      </aside>
+
+      <div id="carFilmstrip" class="car-filmstrip"></div>
+    </section>
+
+    <!-- Settings Screen -->
+    <section id="settingsScreen" class="screen modal-wrap" hidden>
+      <div class="panel medium">
+        <div class="hazard-bar"></div>
+        <div class="panel-head">
+          <button id="setBackBtn" class="back-btn">&lt; BACK</button>
+          <h2>SETTINGS</h2>
+        </div>
+        <div class="settings-grid">
+          <aside id="setSidebar" class="set-sidebar"></aside>
+          <div id="setContent" class="set-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How To Play Screen -->
+    <section id="howtoScreen" class="screen modal-wrap" hidden>
+      <div class="panel medium">
+        <div class="hazard-bar"></div>
+        <div class="panel-head">
+          <button id="howtoBackBtn" class="back-btn">&lt; BACK</button>
+          <h2>HOW TO PLAY</h2>
+        </div>
+        <div class="howto-body">
+          <div class="howto-col">
+            <h3>DRIVING CONTROLS</h3>
+            <ul>
+              <li><b>W / ↑</b> Accelerate &middot; <b>S / ↓</b> Brake / Reverse</li>
+              <li><b>A / D or ← / →</b> Steer &middot; <b>Space</b> Handbrake slide</li>
+              <li><b>Q / E</b> Look left &amp; right in seat &middot; <b>B</b> Look back</li>
+              <li><b>C</b> Switch camera (Cockpit, Hood, Bumper, Chase)</li>
+              <li><b>F</b> High beam pods &middot; <b>M</b> Mute audio &middot; <b>R</b> Reset (+5 s)</li>
+              <li><b>Shift / Z</b> Manual shift (when manual enabled)</li>
+              <li><b>Esc / P</b> Pause &middot; <b>Gamepad</b> Analog triggers + stick</li>
+            </ul>
+            <h3>SAME-SCREEN CO-OP</h3>
+            <ul>
+              <li>Passenger reads the scrolling <b>LIVE MAP</b> tablet with 50/100m distance ticks and calls approaching bends aloud.</li>
+              <li>Optional passenger shortcuts: <b>J</b> call next note · <b>K</b> repeat last note.</li>
+            </ul>
+          </div>
+          <div class="howto-col">
+            <h3>PACENOTES GLOSSARY</h3>
+            <p class="muted">Realistic mode grades turns from <b>Hairpin</b> and <b>1</b> (tightest) up to <b>6</b> (flat-out slight bend), followed by distance in metres or <b>into</b> when chained tightly.</p>
+            <ul>
+              <li><b>Hairpin / 1–2</b> Heavy braking into slow first/second-gear corners</li>
+              <li><b>3–4</b> Medium &amp; fast sweeps — trail brake or drift cleanly</li>
+              <li><b>5–6</b> Flat or light lift bends</li>
+              <li><b>Tightens / Opens</b> Radius changes mid-corner</li>
+              <li><b>Over crest / Jump</b> Expect light chassis or airborne landing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live In-Race HUD -->
+    <div id="cockpit" class="hud-cockpit-marker" aria-hidden="true" hidden></div>
+    <div id="hud" hidden>
+
+      <div class="hud-top">
+        <b id="clock">0:00.0</b>
+        <small id="distLeft">2.6 KM TO GO</small>
+        <progress id="progress" max="1" value="0"></progress>
+      </div>
+
+      <div id="cdGantry" class="cd-gantry" hidden>
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <div id="slipCard" class="slip-card" hidden>
+        <b id="arrow"></b>
+        <span id="note"></span>
+        <small id="distance"></small>
+      </div>
+
+      <div id="centerFlash" class="center-flash" hidden>
+        <strong id="flashTitle"></strong>
+        <span id="flashSub"></span>
+      </div>
+
+      <canvas id="practiceMap" width="220" height="220" hidden></canvas>
+
+      <div class="hud-bl">
+        <div class="dmg-row">
+          <span>DAMAGE</span>
+          <div class="dmg-track"><i id="dmgFill"></i></div>
+        </div>
+        <div id="coopBadge" class="coop-badge" hidden>● Co-driver on this screen</div>
+        <div id="autoNotice" class="auto-notice" hidden></div>
+        <div id="fpsCounter" class="fps-counter" hidden></div>
+        <div class="key-hints">
+          <kbd>Q</kbd><kbd>E</kbd> look · <kbd>C</kbd> cam (<span id="camTag">Cockpit</span>) · <kbd>F</kbd> beams · <kbd>R</kbd> reset (+5 s) · <kbd>Esc</kbd> pause
+        </div>
+        <div class="hud-top-actions">
+          <button id="camBtn" class="mini-btn" title="Switch Camera (C)">CAM</button>
+          <button id="pause" class="mini-btn" aria-label="Pause">PAUSE</button>
+        </div>
+      </div>
+
+      <div class="hud-br">
+        <div class="speed-block">
+          <span id="gear" class="gear-num">1</span>
+          <strong id="speed">0</strong>
+          <small>KM/H</small>
+        </div>
+        <div class="rpm-track"><i id="rpmFill"></i></div>
+      </div>
+
+      <!-- Same-Screen Co-Driver Tablet Overlay -->
+      <div id="copilot" class="copilot-tablet" hidden>
+        <canvas id="map" width="276" height="310"></canvas>
+        <div class="tablet-actions">
+          <button data-act="call">Call note (J)</button>
+          <button data-act="repeat">Repeat (K)</button>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Overlay -->
+      <div class="touch" id="touchControls">
+        <div class="steering">
+          <input id="steering" type="range" min="-100" max="100" value="0" aria-label="Analog steering" />
+          <div class="touch-pair">
+            <button data-key="a">◀</button>
+            <button data-key="d">▶</button>
+          </div>
+        </div>
+        <div class="pedals">
+          <button data-key="r">Reset</button>
+          <button data-key=" ">Slide</button>
+          <button data-key="s">Brake</button>
+          <button data-key="w" class="gas-pad">Gas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <section id="pauseScreen" class="screen modal-wrap" hidden>
+      <div class="panel pause-box">
+        <div class="hazard-bar"></div>
+        <span id="pauseStageLabel" class="eyebrow">ALDER RUN · CLEAR</span>
+        <h2>PAUSED</h2>
+        <div class="pause-actions">
+          <button id="pResume" class="cta-orange" data-act="resume">RESUME</button>
+          <button id="pRestart" data-act="drive">RESTART STAGE</button>
+          <button id="pSettings" data-act="settings">SETTINGS</button>
+          <button id="pHowto" data-act="howto">HOW TO PLAY</button>
+          <button id="pQuit" data-act="quit-stage">LEAVE STAGE</button>
+        </div>
+        <p id="controllerStatus" class="muted small">Controller: none detected. Press any button on gamepad.</p>
+      </div>
+    </section>
+
+    <!-- Results Overlay -->
+    <section id="resultsScreen" class="screen modal-wrap" hidden>
+      <div class="panel medium results-box">
+        <div class="hazard-bar"></div>
+        <span id="resStageLabel" class="eyebrow"></span>
+        <div class="res-hero">
+          <h2 id="resTime">0:00.0</h2>
+          <div class="res-badges">
+            <span id="resMedal" class="medal-badge"></span>
+            <span id="resPb" class="pb-badge" hidden>NEW PERSONAL BEST!</span>
+          </div>
+        </div>
+        <div id="resRows" class="res-rows"></div>
+        <div id="resAch" class="res-ach" hidden></div>
+        <div class="res-actions">
+          <button id="rReplayBtn" data-act="replay">WATCH REPLAY</button>
+          <button id="rAgainBtn" class="cta-orange" data-act="drive">DRIVE AGAIN</button>
+          <button id="rStagesBtn" data-act="stages">STAGES</button>
+          <button id="rHomeBtn" data-act="home">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Replay Transport Bar -->
+    <div id="replayBar" class="replay-bar" hidden>
+      <button id="rpPlayBtn" data-act="playback">Pause</button>
+      <span id="rpClock">0:00 / 0:00</span>
+      <input id="rpScrub" type="range" min="0" max="1000" value="0" />
+      <button id="rpCamBtn" data-act="repcam">Camera · Chase</button>
+      <button id="rpExportBtn">Record Video</button>
+      <button id="rpExitBtn" class="cta-orange" data-act="results">Done</button>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

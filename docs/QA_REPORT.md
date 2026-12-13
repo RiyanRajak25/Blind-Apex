@@ -1,0 +1,15 @@
+# QA report
+
+| Check | Observed Result |
+|---|---|
+| `npm run typecheck` (`tsc --noEmit`) | Passed with zero errors under strict TypeScript configuration. |
+| `npm run lint` (`eslint src tests`) | Passed with zero errors or warnings across `src/` and `tests/`. |
+| `npm test` (`vitest run`) | **4 test files, 12 tests passed**: `simulation.test.ts` (including 1,000 random non-self-intersecting seeds + pacenote extraction & timing), `handling.test.ts` (all 16 curated stages navigated cleanly to finish), `career.test.ts` (v1->v2 migration, quantized <= 2,048-frame ghosts, < 1 MB storage bound), and `platform.test.ts` (CrazyGames SDK v3 lifecycle, mute override, interrupted ad guard). |
+| `e2e.mjs` (Nested iframe & offline) | Latest run passed in Chrome `158.0.8127.37`: loaded `/frame` embed, started `#quick`, verified `#cockpit` visibility and cycled all 4 cameras, accelerated, paused/resumed, recovered offline, and reloaded. Frame sample: median `16.70 ms`, p95 `33.50 ms` over 45 frames. |
+| `input-e2e.mjs` (Touch & Gamepad) | Latest `npm run test:e2e` chain advanced past this script, so the touch/gamepad checks completed. It covered emulated phone landscape (`780x390`), simultaneous touch gas + steering, analog Gamepad throttle, disconnect handling, and pause. `hardwareTested: false`. |
+| `career-e2e.mjs` (Co-op career & Garage) | Latest run failed at `scripts/career-e2e.mjs:173`: after two Results screens, `earned.finishes` was `1` rather than `2`. The script did not assert each result was a non-DNF finish, so the underlying run outcome is not yet isolated. `docs/qa/career.json` records the prior passing capture and latest failure separately. |
+| `session-e2e.mjs` (Settings & restarts) | Passed when run independently in Chrome `158.0.8127.109`: toggled Performance/Enhanced, persisted FOV, cycled all live cameras, checked hidden-tab pause/resume, and completed five restarts. Post-GC V8 heap samples ranged from `10.61M` to `11.72M` bytes; no page errors. |
+| Live Visual QA (`visual-qa.mjs` & Submission covers) | Inspected WebGL2 renders across menu, garage exterior/interior, lobby above-the-fold CTA, 5-light countdown gantry, cockpit straight/steer-left (`ba-06`/`ba-06b`), chase camera (`ba-07`), night+heavy rain co-op (`ba-08`), and generated `cover-landscape.png` (`1920x1080`), `cover-portrait.png` (`800x1200`), `cover-square.png` (`800x800`), plus `gameplay-preview.mp4` (`26.0 MB`) and `gameplay-preview-portrait.mp4` (`18.1 MB`). |
+| Release Package (`npm run release`) | `vite build` output 5 runtime files (`index.html`, JS `817.0 kB`, CSS `15.8 kB`, `calls.wav` `2,010.6 kB`, `licenses/three.txt` `1.1 kB`). Uncompressed payload `2,862,542 bytes` (`~2.86 MB`, well under 20 MB CrazyGames mobile limit); ZIP `1,680,151 bytes` passed CRC check. |
+
+All raw QA reports and renders reside under `docs/qa/` and `release/submission/` (kept outside `dist/`). Physical devices, Safari/iOS/Android browsers, prolonged session thermal/GPU profiling, and live CrazyGames Developer Preview QA remain open before external launch.
