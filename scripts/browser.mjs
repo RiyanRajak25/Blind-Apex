@@ -11,6 +11,10 @@ export async function openBuild() {
   const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url, 'http://localhost')
+      if (url.pathname === '/favicon.ico') {
+        response.writeHead(204).end()
+        return
+      }
       if (url.pathname === '/frame') {
         response.setHeader('Content-Type','text/html')
         response.end('<style>*{margin:0}iframe{width:100vw;height:100vh;border:0}</style><iframe src="/embedded/rally/"></iframe>')

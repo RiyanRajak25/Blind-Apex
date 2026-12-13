@@ -110,23 +110,25 @@ export function createWindshieldMaterial(): {
         float alpha = edgeDust * 0.45 + 0.04;
 
         if (uRain > 0.01) {
-          vec2 uvFlow = vUv * vec2(26.0, 14.0);
+          vec2 uvFlow = vUv * vec2(20.0, 10.0);
           uvFlow.y += uTime * (1.5 + uSpeed * 0.12);
           vec2 id = floor(uvFlow);
           vec2 gv = fract(uvFlow) - 0.5;
           float n = hash21(id);
           vec2 offs = vec2(sin(n * 31.0) * 0.25, cos(n * 19.0) * 0.25);
-          float drop = smoothstep(0.24, 0.05, length(gv - offs)) * step(0.45, n);
-          float streak = smoothstep(0.11, 0.0, abs(gv.x - offs.x)) * smoothstep(0.4, -0.4, gv.y) * step(0.65, n);
+          float drop = smoothstep(0.24, 0.05, length(gv - offs)) * step(0.62, n);
+          float streak = smoothstep(0.11, 0.0, abs(gv.x - offs.x)) * smoothstep(0.4, -0.4, gv.y) * step(0.78, n);
 
           float clearA = wiperArc(vUv, vec2(0.32, 0.02), uWipeA, 0.14, 0.78);
           float clearB = wiperArc(vUv, vec2(0.70, 0.02), uWipeB, 0.14, 0.78);
           float wetMask = mix(1.0, 0.22, clamp(clearA + clearB, 0.0, 1.0));
+          float centerView = smoothstep(0.18, 0.42, abs(vUv.x - 0.5));
+          wetMask *= mix(0.55, 1.0, centerView);
 
-          float rVal = (drop * 0.85 + streak * 0.45) * uRain * wetMask;
-          alpha += rVal * 0.55;
-          vec3 waterCol = vec3(0.76, 0.84, 0.92);
-          gl_FragColor = vec4(mix(dustCol, waterCol, clamp(rVal * 2.0, 0.0, 1.0)), clamp(alpha, 0.0, 0.72));
+          float rVal = (drop * 0.58 + streak * 0.28) * uRain * wetMask;
+          alpha += rVal * 0.34;
+          vec3 waterCol = vec3(0.62, 0.72, 0.82);
+          gl_FragColor = vec4(mix(dustCol, waterCol, clamp(rVal * 1.6, 0.0, 1.0)), clamp(alpha, 0.0, 0.42));
           return;
         }
         gl_FragColor = vec4(dustCol, alpha);

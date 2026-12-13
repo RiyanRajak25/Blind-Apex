@@ -347,10 +347,10 @@ export class ParticlesSystem {
       this.rainUniforms.uVel.value.copy(opts.carVelWorld);
       this.rainUniforms.uRes.value.copy(opts.rendererSize);
       this.rainUniforms.uScale.value = opts.rendererSize.y * 0.85;
-      this.rainUniforms.uAmb.value = opts.nightAmt > 0.7 ? 0.06 : opts.rainAmt * 0.95;
+      this.rainUniforms.uAmb.value = opts.rainAmt * (opts.nightAmt > 0.55 ? 0.16 : 0.42);
       this.rainUniforms.uLampPos.value.copy(opts.lampPos);
       this.rainUniforms.uLampDir.value.copy(opts.lampDir);
-      this.rainUniforms.uLamp.value = opts.lampPower;
+      this.rainUniforms.uLamp.value = opts.lampPower * (opts.hiBeam ? 0.035 : 0.022);
       this.rainUniforms.uLampCos.value = opts.hiBeam ? 0.84 : 0.88;
       this.rainUniforms.uLampDist.value = opts.hiBeam ? 230 : 120;
 

@@ -6,11 +6,11 @@
     "height": 720
   },
   "deviceScaleFactor": 1,
-  "capturedAt": "2026-12-13T16:07:49.226Z",
+  "capturedAt": "2026-12-13T17:12:40.879Z",
   "frameTimesDuringSoloCockpit": {
     "frames": 90,
-    "medianFrameMs": 16.7,
-    "p95FrameMs": 33.6
+    "medianFrameMs": 33.2,
+    "p95FrameMs": 50.4
   },
   "captures": [
     {

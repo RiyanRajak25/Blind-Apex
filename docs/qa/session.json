@@ -8,11 +8,11 @@
     "Five stage restarts returned to racing"
   ],
   "postGcHeapBytes": [
-    10667980,
-    11290552,
-    11439372,
-    11557032,
-    11761120
+    10783552,
+    11310640,
+    11530760,
+    11705324,
+    11842056
   ],
   "errors": [],
   "caveat": "Post-GC values cover V8 heap only; five samples do not establish a long-run memory bound."

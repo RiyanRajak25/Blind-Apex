@@ -165,9 +165,15 @@ Use the browser QA tooling for consistent screenshots and add a visual matrix fo
 Implemented and verified in the current worktree:
 
 - `WorldRenderer` now synchronizes the composer's pixel ratio and logical CSS size. Unit coverage exercises DPR 1/2, recreated composers, and adaptive resolution scales without multiplying physical target dimensions twice. Physical-device GPU validation remains open.
-- Visual QA writes `docs/qa/visual-baseline.json` with browser, viewport, DPR, capture names, page errors, and a headless frame-time sample. The current 1280×720 cockpit sample measured median 16.7 ms / p95 33.6 ms; do not interpret this as hardware certification.
+- Visual QA writes `docs/qa/visual-baseline.json` with browser, viewport, DPR, capture names, page/console errors, and a headless frame-time sample. The latest 1280×720 cockpit sample measured median 33.2 ms / p95 50.4 ms; do not interpret this as hardware certification.
 - `tests/helpers/physicsScenarioRunner.ts` produces deterministic telemetry samples with generated terrain and obstacle context. New regression tests cover road-edge blending, roughness and suspension-travel response, lateral load sensitivity, and the combined tire-force bound.
 - Road roughness now informs surface grip, wheel suspension offsets, and cockpit camera shake; lateral load transfer reduces available lateral capacity; steering and longitudinal tire forces share a bounded friction circle. No fleet-wide grip retuning was applied.
-- The latest browser chain passed for Solo and Co-op paths. The two co-op career runs finished but recorded 75% and 90% damage; safer controller behavior and human handling review remain open.
+- The latest browser chain passed for Solo and Co-op paths. The two co-op career runs finished but recorded 56% and 78% damage; safer controller behavior and human handling review remain open.
 
 The broader environment/vehicle art roadmap, full four-corner contact loads, device profiling, and night/rain visibility work are still future phases.
+
+### V1 visual implementation update
+
+The first lighting/readability slice is implemented: Enhanced mode now applies a weather-aware color grade and restrained vignette before bloom; bloom strength steps down at night and in rain. The windscreen shader uses fewer, dimmer droplets/streaks and softens them through the central view, while world-rain brightness is reduced outside the headlight cone. The latest 1280×720 headless sample recorded median 33.2 ms / p95 50.4 ms with no page or console errors. Headless frame-time variance reinforces that these figures are not device certification.
+
+The existing sky gradient and per-weather environment palettes remain the lighting base. Ambient occlusion, a wider daylight/biome art pass, more detailed lamp falloff, physical-device profiling, and the complete night/rain visual matrix are not yet implemented.

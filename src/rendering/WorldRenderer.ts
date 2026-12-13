@@ -3,6 +3,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { GameSettings } from '../core/state';
 import type { StageConfig } from '../config/stages';
@@ -14,6 +15,7 @@ import { buildWorldGeometry, type ScenerySceneObjects } from './SceneryRenderer'
 import { ParticlesSystem } from './Particles';
 import { getTextureLibrary } from './Textures';
 import { syncComposerSize } from './composerSizing';
+import { COLOR_GRADE_SHADER, resolveColorGrade } from './colorGrade';
 
 const RES_STEPS = [1.0, 0.85, 0.7, 0.6, 0.5] as const;
 
@@ -27,6 +29,7 @@ export class WorldRenderer {
   private pmremEnv: THREE.Texture | null = null;
   private composer: EffectComposer | null = null;
   private renderPass: RenderPass | null = null;
+  private colorGradePass: ShaderPass | null = null;
   private bloomPass: UnrealBloomPass | null = null;
   private outputPass: OutputPass | null = null;
 
@@ -101,18 +104,26 @@ export class WorldRenderer {
         const h = this.canvas.clientHeight || 720;
         this.composer = new EffectComposer(this.renderer);
         this.renderPass = new RenderPass(this.scene, this.camera);
-        this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.18, 0.32, 1.18);
+        this.colorGradePass = new ShaderPass(COLOR_GRADE_SHADER);
+        this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.15, 0.32, 1.22);
         this.outputPass = new OutputPass();
         this.composer.addPass(this.renderPass);
+        this.composer.addPass(this.colorGradePass);
         this.composer.addPass(this.bloomPass);
         this.composer.addPass(this.outputPass);
+        this.updatePostGrade();
       } catch {
         this.composer = null;
+        this.colorGradePass = null;
       }
     }
   }
 
   private disposeComposer(): void {
+    if (this.colorGradePass) {
+      this.colorGradePass.dispose();
+      this.colorGradePass = null;
+    }
     if (this.bloomPass) {
       this.bloomPass.dispose();
       this.bloomPass = null;
@@ -169,12 +180,26 @@ export class WorldRenderer {
     this.hemiLight.color.setHex(this.env.hemiSkyHex);
     this.hemiLight.groundColor.setHex(this.env.hemiGroundHex);
     this.hemiLight.intensity = this.env.hemiIntensity;
+    this.updatePostGrade();
 
     this.skyDome?.updateLighting(this.env);
     this.scenery?.setWet(
       stage.weather === 'rain' || stage.weather === 'heavy rain' || !!stage.rainForce,
       this.env.rainAmount,
     );
+  }
+
+  private updatePostGrade(): void {
+    const grade = resolveColorGrade(this.env);
+    if (this.colorGradePass) {
+      this.colorGradePass.uniforms.uSaturation.value = grade.saturation;
+      this.colorGradePass.uniforms.uContrast.value = grade.contrast;
+      this.colorGradePass.uniforms.uWarmth.value = grade.warmth;
+      this.colorGradePass.uniforms.uVignette.value = grade.vignette;
+    }
+    if (this.bloomPass) {
+      this.bloomPass.strength = this.env.nightLights > 0.7 ? 0.12 : this.env.rainAmount > 0.2 ? 0.1 : 0.15;
+    }
   }
 
   loadStageWorld(opts: {

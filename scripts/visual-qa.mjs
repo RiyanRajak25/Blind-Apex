@@ -16,6 +16,12 @@ try {
     captures.push({ name, file: filename });
   };
   page.on('pageerror', (e) => errs.push(e.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') {
+      const location = message.location();
+      errs.push(`${message.text()} (${location.url})`);
+    }
+  });
 
   await page.goto(run.origin + '/embedded/rally/');
   await page.locator('body[data-state="menu"]').waitFor({ timeout: 30000 });
