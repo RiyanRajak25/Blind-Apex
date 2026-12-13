@@ -1,0 +1,25 @@
+{
+  "mode": "split-proof",
+  "eyebrow": "WEBGL2 · THREE.JS · 120 HZ PHYSICS",
+  "title": "BLIND APEX — RALLY",
+  "subtitle": "First-person 3D rally simulator with offline eSpeak pacenotes, 10 cars, and same-screen co-op.",
+  "tags": ["Three.js", "TypeScript", "120 Hz Physics", "Same-Screen Co-op"],
+  "palette": {
+    "bg": "#0C110F",
+    "card": "#141B18",
+    "border": "#27312D",
+    "fg": "#F3F5F6",
+    "muted": "#9AA6A8",
+    "accent": "#FF6B1A",
+    "accent2": "#F0BE2A"
+  },
+  "proof": {
+    "title": "Simulation Telemetry",
+    "cards": [
+      { "badge": "16 STAGES + SEEDS", "title": "Clothoid Routes", "sub": "1000/1000 seeds verified", "color": "#FF6B1A" },
+      { "badge": "10 RALLY CARS", "title": "AWD / RWD / FWD", "sub": "Cinder S -> Mica X-Rally", "color": "#F0BE2A" },
+      { "badge": "120 HZ PACEJKA", "title": "Layer-2 Cockpit", "sub": "IK hands, LCD, rain wipers", "color": "#2F9688" },
+      { "badge": "19/19 TESTS PASS", "title": "Zero Backend", "sub": "Offline calls.wav + EngineDSP", "color": "#3C78B5" }
+    ]
+  }
+}

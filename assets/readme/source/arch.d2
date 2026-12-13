@@ -1,0 +1,30 @@
+direction: down
+
+ui: "Screens, Input & Modes (src/ui/Screens.ts · InputManager.ts)" {
+  menu: "Menu Hub · 3D Garage Customizer · 5-Tab Settings"
+  controls: "Keyboard (WASD/J/K) · Analog Gamepad · Touch"
+}
+
+loop: "Game Coordinator (BlindApexGame · 120 Hz Accumulator)" {
+  solo: "Solo Rally + Ghost (v2 <= 2048 frames)"
+  coop: "2P Same-Screen Co-op (LIVE MAP + J/K)"
+}
+
+sim: "Deterministic Simulation & World Generation" {
+  proc: "Clothoid Road Generator + Terrain + ObstacleHash"
+  phys: "Pacejka Tires + Damage + Suspension (tires/vehiclePhysics)"
+  notes: "Grade 0-6 Extractor + Physics-Aware Callout Scheduler"
+}
+
+media: "WebGL2 Rendering, Audio DSP & Replay" {
+  render: "WorldRenderer (SkyDome · Shaders · ColorGrade · Particles)"
+  rig: "10 Vehicles + Layer-2 IK Cockpit + LCD Dash + Rain"
+  audio: "EngineDSP Worklet + FoleyAudio + Offline calls.wav Atlas"
+  replay: "4 Replay Cameras + MediaRecorder WebM Export"
+}
+
+ui -> loop: "Stage / Car Look / Mode Config"
+loop -> sim: "FIXED_DT = 1/120s Step"
+sim -> media.render: "Interpolated State + Surface/Weather"
+sim.notes -> media.audio: "Ducking Pacenotes (eSpeak + TTS)"
+loop -> media.replay: "60 Hz Samples -> Career LocalStorage"

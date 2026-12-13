@@ -1,0 +1,10 @@
+flowchart TD
+  A["StageConfig / Custom Seed (Length, Mix, Biome, Reverse)"] --> B["Clothoid Road Generator (2m Stations + 34m Clearance Guard)"]
+  B --> C["Height / Bank / Jump / Crest Profile + ObstacleHash"]
+  C --> D["Pacenote Extractor (Grade 0..6 Corners, Long, Tightens, Opens)"]
+  D --> E(["Dual Dispatch: Solo AI vs 2P Same-Screen Co-op"])
+  E -->|"Solo AI Co-driver"| F["PacenoteScheduler: callCapSpeed() + Braking Distance Lead"]
+  E -->|"2P Passenger Co-op"| G["TabletMapRenderer LIVE MAP (50m/100m Ticks + J/K Keys)"]
+  F --> H["VoiceController -> Ducking Compressor -> calls.wav Offline Atlas"]
+  G --> H
+  H --> I["Cockpit HUD Badge + 3D Co-Driver Tablet"]

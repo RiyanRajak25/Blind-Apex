@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="967.1999999999999" height="58" viewBox="0 0 967.1999999999999 58" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>120 Hz Pacejka Physics · 16 Procedural Stages · Offline Voice · 2P Co-op</title><desc>Animated typing banner</desc>
+  <defs>
+    <style>
+      .typing-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 21px;
+        fill: #FF6B1A;
+        font-weight: 400;
+        font-kerning: auto;
+        text-rendering: optimizeLegibility;
+      }
+      .cursor {
+        fill: #F0BE2A;
+        animation: smoothBlink 1.0s ease-in-out infinite;
+        opacity: 1;
+      }
+      @keyframes smoothBlink {
+        0%, 45% { opacity: 1; }
+        50%, 95% { opacity: 0.3; }
+        100% { opacity: 1; }
+      }
+      .char {
+        opacity: 0;
+        animation: typewriter 1.728s linear 0.5s forwards;
+      }
+      .emoji-icon {
+        opacity: 0;
+        animation: typewriter 1.728s linear 0.5s forwards;
+      }
+      @keyframes typewriter {
+        to { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .char, .emoji-icon { animation: none; opacity: 1; }
+        .cursor { animation: none; opacity: 1; }
+      }
+    </style>
+  </defs>
+  
+  <rect width="967.1999999999999" height="58" fill="transparent" rx="2"/>
+  
+  <g class="typing-text">
+    <text x="20" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0s">1</tspan>
+                </text><text x="32.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.024s">2</tspan>
+                </text><text x="45.2" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.048s">0</tspan>
+                </text><text x="57.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.072s">&#160;</tspan>
+                </text><text x="70.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.096s">H</tspan>
+                </text><text x="83" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.12s">z</tspan>
+                </text><text x="95.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.144s">&#160;</tspan>
+                </text><text x="108.2" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.168s">P</tspan>
+                </text><text x="120.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.192s">a</tspan>
+                </text><text x="133.39999999999998" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.216s">c</tspan>
+                </text><text x="146" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.24s">e</tspan>
+                </text><text x="158.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.264s">j</tspan>
+                </text><text x="171.2" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.288s">k</tspan>
+                </text><text x="183.79999999999998" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.312s">a</tspan>
+                </text><text x="196.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.336s">&#160;</tspan>
+                </text><text x="209" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.36s">P</tspan>
+                </text><text x="221.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.384s">h</tspan>
+                </text><text x="234.2" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.408s">y</tspan>
+                </text><text x="246.79999999999998" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.432s">s</tspan>
+                </text><text x="259.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.456s">i</tspan>
+                </text><text x="272" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.48s">c</tspan>
+                </text><text x="284.59999999999997" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.504s">s</tspan>
+                </text><text x="297.2" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.528s">&#160;</tspan>
+                </text><text x="309.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.552s">·</tspan>
+                </text><text x="322.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.576s">&#160;</tspan>
+                </text><text x="335" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.6s">1</tspan>
+                </text><text x="347.59999999999997" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.624s">6</tspan>
+                </text><text x="360.2" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.648s">&#160;</tspan>
+                </text><text x="372.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.672s">P</tspan>
+                </text><text x="385.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.696s">r</tspan>
+                </text><text x="398" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.72s">o</tspan>
+                </text><text x="410.59999999999997" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.744s">c</tspan>
+                </text><text x="423.2" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.768s">e</tspan>
+                </text><text x="435.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.792s">d</tspan>
+                </text><text x="448.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.816s">u</tspan>
+                </text><text x="461" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.84s">r</tspan>
+                </text><text x="473.59999999999997" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.864s">a</tspan>
+                </text><text x="486.2" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.888s">l</tspan>
+                </text><text x="498.79999999999995" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.912s">&#160;</tspan>
+                </text><text x="511.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.936s">S</tspan>
+                </text><text x="524" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.96s">t</tspan>
+                </text><text x="536.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 0.984s">a</tspan>
+                </text><text x="549.1999999999999" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.008s">g</tspan>
+                </text><text x="561.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.032s">e</tspan>
+                </text><text x="574.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.056s">s</tspan>
+                </text><text x="587" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.08s">&#160;</tspan>
+                </text><text x="599.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.104s">·</tspan>
+                </text><text x="612.1999999999999" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.128s">&#160;</tspan>
+                </text><text x="624.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.152s">O</tspan>
+                </text><text x="637.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.176s">f</tspan>
+                </text><text x="650" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.2s">f</tspan>
+                </text><text x="662.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.224s">l</tspan>
+                </text><text x="675.1999999999999" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.248s">i</tspan>
+                </text><text x="687.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.272s">n</tspan>
+                </text><text x="700.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.296s">e</tspan>
+                </text><text x="713" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.32s">&#160;</tspan>
+                </text><text x="725.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.344s">V</tspan>
+                </text><text x="738.1999999999999" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.368s">o</tspan>
+                </text><text x="750.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.392s">i</tspan>
+                </text><text x="763.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.416s">c</tspan>
+                </text><text x="776" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.44s">e</tspan>
+                </text><text x="788.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.464s">&#160;</tspan>
+                </text><text x="801.1999999999999" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.488s">·</tspan>
+                </text><text x="813.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.512s">&#160;</tspan>
+                </text><text x="826.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.536s">2</tspan>
+                </text><text x="839" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.56s">P</tspan>
+                </text><text x="851.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.584s">&#160;</tspan>
+                </text><text x="864.1999999999999" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.608s">C</tspan>
+                </text><text x="876.8" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.632s">o</tspan>
+                </text><text x="889.4" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.656s">-</tspan>
+                </text><text x="902" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.68s">o</tspan>
+                </text><text x="914.6" y="36" class="typing-text">
+                  <tspan class="char" style="animation-delay: 1.704s">p</tspan>
+                </text>
+    
+    <text x="927.1999999999999" y="36" class="typing-text">
+                  <tspan class="cursor" style="animation-delay: 2.2279999999999998s">▌</tspan>
+                </text>
+  </g>
+</svg>

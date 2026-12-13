@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 768px; background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #F3F5F6; overflow: hidden; }
+  .wall {
+    width: 1200px;
+    height: 768px;
+    border-radius: 22px;
+    border: 1.5px solid #27312D;
+    background: linear-gradient(160deg, #0C110F 0%, #111815 100%);
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 18px;
+  }
+  .card {
+    background: #141B18;
+    border: 1.2px solid #27312D;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-head {
+    height: 34px;
+    padding: 0 14px;
+    background: #161E1B;
+    border-bottom: 1px solid #27312D;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .tag {
+    font-size: 10.5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 107, 26, 0.16);
+    color: #FF853D;
+  }
+  .img-wrap {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    background: #0C110F;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="wall">
+  <div class="card">
+    <div class="card-head">
+      <span>01 · 3D GARAGE · CINDER S &amp; CAR FILMSTRIP</span>
+      <span class="tag" style="color:#F0BE2A;background:rgba(240,190,42,0.16);">10 VEHICLES</span>
+    </div>
+    <div class="img-wrap">
+      <img src="./captures/ba-garage-ext.png" alt="Blind Apex 3D Garage Exterior">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>02 · LAYER-2 COCKPIT, ROLL CAGE &amp; CO-DRIVER</span>
+      <span class="tag" style="color:#2F9688;background:rgba(47,150,136,0.18);">2-BONE IK + TABLET</span>
+    </div>
+    <div class="img-wrap">
+      <img src="./captures/ba-garage-int.png" alt="Blind Apex 3D Rally Cockpit Interior">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>03 · PROCEDURAL STAGE SELECT &amp; SPLINE PREVIEW</span>
+      <span class="tag">16 STAGES + SEEDS</span>
+    </div>
+    <div class="img-wrap">
+      <img src="./captures/ba-lobby.png" alt="Blind Apex Stage Selection and 2D Spline Preview">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>04 · LIVE SOLO COCKPIT &amp; PACENOTE CALLOUT</span>
+      <span class="tag" style="color:#6FA65A;background:rgba(111,166,90,0.18);">R4 FAST RIGHT 90M</span>
+    </div>
+    <div class="img-wrap">
+      <img src="./captures/ba-cockpit-drive.png" alt="Blind Apex Solo Cockpit Driving">
+    </div>
+  </div>
+</div>
+</body>
+</html>

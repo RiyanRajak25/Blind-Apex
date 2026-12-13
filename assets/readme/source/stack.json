@@ -1,0 +1,24 @@
+{
+  "title": "Technology Stack & Client-Side Architecture",
+  "subtitle": "Zero-backend WebGL2 simulation powered by Three.js, Web AudioWorklet DSP, and TypeScript",
+  "palette": {
+    "bg": "#0C110F",
+    "card": "#141B18",
+    "border": "#27312D",
+    "fg": "#F3F5F6",
+    "muted": "#9AA6A8",
+    "accent": "#FF6B1A",
+    "accent2": "#F0BE2A"
+  },
+  "cols": 4,
+  "items": [
+    { "name": "TypeScript 6", "slug": "typescript", "color": "#3178C6", "role": "Strict Engine Core" },
+    { "name": "Three.js", "slug": "threedotjs", "color": "#F3F5F6", "role": "WebGL2 + Composer" },
+    { "name": "WebGL2 / GLSL", "slug": "webgl", "color": "#FF6B1A", "role": "Sky, Rain & Grading" },
+    { "name": "Vite 8", "slug": "vite", "color": "#9135FF", "role": "822 kB ESM Bundle" },
+    { "name": "Vitest 4", "slug": "vitest", "color": "#00FF74", "role": "19 Physics Tests" },
+    { "name": "Playwright", "slug": "googlechrome", "color": "#4285F4", "role": "4 E2E + Visual QA" },
+    { "name": "ESLint 10", "slug": "eslint", "color": "#4B32C3", "role": "Zero-Warn Codegen" },
+    { "name": "Canvas + WAV", "slug": "html5", "color": "#E34F26", "role": "Dash, Tablet & Audio" }
+  ]
+}

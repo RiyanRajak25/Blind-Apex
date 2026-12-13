@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+  <title id="title">Project Hero</title>
+  <desc id="desc">Project overview hero banner</desc>
+  <defs>
+    <pattern id="hero-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#F3F5F6" stroke-opacity="0.045"/>
+    </pattern>
+    <clipPath id="hero-clip"><rect width="1200" height="390" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#hero-clip)">
+    <rect width="1200" height="390" rx="28" fill="#0C110F"/>
+    <rect width="1200" height="390" rx="28" fill="url(#hero-grid)"/>
+    <circle cx="1100" cy="48" r="140" fill="#FF6B1A" fill-opacity="0.08"/>
+    <circle cx="1020" cy="370" r="150" fill="#F0BE2A" fill-opacity="0.06"/>
+    
+    <rect x="1" y="1" width="1198" height="388" rx="28" fill="none" stroke="#27312D" stroke-width="1.5"/>
+
+    <g id="title-block" transform="translate(56 46)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+      <text x="0" y="14" fill="#FF6B1A" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="16" font-weight="700" letter-spacing="2.4">WEBGL2 · THREE.JS · 120 HZ PHYSICS</text>
+      <rect x="0" y="28" width="60" height="5" rx="2.5" fill="#F0BE2A"/>
+      <text x="0" y="114" fill="#F3F5F6" font-size="64" font-weight="800" letter-spacing="-2">Project Name</text>
+      <text x="0" y="154" fill="#9AA6A8" font-size="22" font-weight="500">Concise project value statement.</text>
+      <g transform="translate(0 272)">
+        
+      </g>
+    </g>
+
+    
+  <g transform="translate(696 44)">
+    <rect width="448" height="302" rx="18" fill="#141B18" stroke="#27312D" stroke-width="1.5"/>
+    <text x="24" y="34" fill="#9AA6A8" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="14" font-weight="700" letter-spacing="1.6">ARCHITECTURE OVERVIEW</text>
+    <line x1="24" y1="48" x2="424" y2="48" stroke="#27312D" stroke-width="1"/>
+    
+  </g>
+  </g>
+</svg>

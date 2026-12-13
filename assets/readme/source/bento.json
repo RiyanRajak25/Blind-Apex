@@ -1,0 +1,41 @@
+{
+  "eyebrow": "SIMULATION & GAMEPLAY SYSTEMS",
+  "title": "Built for Zero-Backend WebGL2 Rally Immersion",
+  "palette": {
+    "bg": "#0C110F",
+    "card": "#141B18",
+    "border": "#27312D",
+    "fg": "#F3F5F6",
+    "muted": "#9AA6A8",
+    "accent": "#FF6B1A",
+    "accent2": "#F0BE2A"
+  },
+  "cols": 2,
+  "cardHeight": 176,
+  "cards": [
+    {
+      "tag": "120 HZ PHYSICS",
+      "title": "Pacejka Grip & Drivetrain Triad",
+      "body": "Fixed 1/120s simulation with combined-slip friction circle, load sensitivity, AWD/RWD/FWD biases & damage pull.",
+      "accent": "#FF6B1A"
+    },
+    {
+      "tag": "3D COCKPIT · IK",
+      "title": "Seated Driver, Tablet & Rain",
+      "body": "Layer-2 roll cage, backlit LCD dash, articulated IK hands, live co-driver tablet, wipers & droplet windshield shader.",
+      "accent": "#F0BE2A"
+    },
+    {
+      "tag": "OFFLINE AUDIO",
+      "title": "AudioWorklet DSP & Voice Atlas",
+      "body": "Inline EngineDSP firing-order comb resonator, turbo BOV, dogbox whine, surface foley & mono eSpeak NG calls.wav.",
+      "accent": "#2F9688"
+    },
+    {
+      "tag": "1P + 2P CO-OP",
+      "title": "16 Stages, Custom Seeds & Ghosts",
+      "body": "Clothoid stage generator (1000/1000 seeds verified), 10 customisable cars, same-screen LIVE MAP & MediaRecorder replay.",
+      "accent": "#3C78B5"
+    }
+  ]
+}
