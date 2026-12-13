@@ -7,6 +7,7 @@
   },
   "deviceScaleFactor": 1,
   "capturedAt": "2026-12-13T17:12:40.879Z",
+  "captureFilesRetained": false,
   "frameTimesDuringSoloCockpit": {
     "frames": 90,
     "medianFrameMs": 33.2,

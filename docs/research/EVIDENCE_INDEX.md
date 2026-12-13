@@ -1,16 +1,16 @@
 # Evidence Index — Pacenote Rally Reference Investigation
 
-All observations were collected strictly from publicly accessible client behavior on `https://pacenoterally.com/` (client build `9d0c52c`, Nov 29, 2026) using the configured REA MCP tools and an isolated headless Chrome CDP session with D3D11 hardware WebGL2 (`ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)`). Zero authentication bypasses, credentials, private user records, or third-party proprietary code copying were performed. Third-party screenshots are retained locally for research but are not included in the public source commit; evidence IDs below identify those local captures.
+All observations were collected strictly from publicly accessible client behavior on `https://pacenoterally.com/` (client build `9d0c52c`, Nov 29, 2026) using the configured REA MCP tools and an isolated headless Chrome CDP session with D3D11 hardware WebGL2 (`ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)`). Zero authentication bypasses, credentials, private user records, or third-party proprietary code copying were performed. The local raw capture files have been removed during workspace cleanup; evidence IDs and textual observations below are retained for provenance, not as links to files currently present.
 
 ## 1. REA MCP Tool Captures
 
 | Artifact / Record | Tool / Method | Evidence ID / Path | Scope & What It Established |
 |---|---|---|---|
 | Browser target discovery | REA MCP `list_browser_targets` | `ev_8763d5a0e911a459ca8ed10c37d86afbd57fcf7340d1b1f95e7fe4c9fedb5601` (target `E68F0487D1E597D15F3FBEEA1D75C80C`) | Confirmed live reference tab `Pacenote Rally`, attached origin `https://pacenoterally.com/`. |
-| Entry screenshot capture | REA MCP `capture_web_screenshot` | `ev_962d4e8c060cf3f9ee190ff264f2ab9f7904315df36a21b36f6e02653417f3fe` -> local capture `rea-entry-shot.png` | Captured entry modal over live dusk forest WebGL backdrop. |
-| Live DOM & WebGL inspection | REA MCP `inspect_web_page` | `C:\Users\RIYAN\.gemini\antigravity\brain\c7bc8cdd-00a1-41a2-ba05-87e6a77a4abe\.system_generated\steps\266\output.txt` | Enumerated DOM structure, main menu hub, canvas dimensions, WebGL2 context, runtime resource list. |
-| Bundle & import map inventory | REA MCP `analyze_web_bundle` | `C:\Users\RIYAN\.gemini\antigravity\brain\c7bc8cdd-00a1-41a2-ba05-87e6a77a4abe\.system_generated\steps\267\output.txt` | Recorded public ES module import map (`three`, addons, `postprocessing`, `n8ao`, build `9d0c52c`). |
-| Prior CLI & initial UI captures | REA CLI (`rea-targets.json`, `rea-page.json`, `*.txt`) | [rea-targets.json](evidence/rea-targets.json), [rea-page.json](evidence/rea-page.json), [drive-retry.json](evidence/drive-retry.json), [reference-drive.jpg](evidence/reference-drive.jpg) | Early DOM snapshots and text dumps (`entry.txt`, `mode.txt`, `stages.txt`, `fog.txt`, `garage.txt`, etc.). |
+| Entry screenshot capture | REA MCP `capture_web_screenshot` | `ev_962d4e8c060cf3f9ee190ff264f2ab9f7904315df36a21b36f6e02653417f3fe` -> formerly local `rea-entry-shot.png` (removed) | Captured entry modal over live dusk forest WebGL backdrop. |
+| Live DOM & WebGL inspection | REA MCP `inspect_web_page` | Archived local session step `266` output (removed) | Enumerated DOM structure, main menu hub, canvas dimensions, WebGL2 context, runtime resource list. |
+| Bundle & import map inventory | REA MCP `analyze_web_bundle` | Archived local session step `267` output (removed) | Recorded public ES module import map (`three`, addons, `postprocessing`, `n8ao`, build `9d0c52c`). |
+| Prior CLI & initial UI captures | REA CLI (`rea-targets.json`, `rea-page.json`, `*.txt`) | Former local files `rea-targets.json`, `rea-page.json`, `drive-retry.json`, `reference-drive.jpg` (removed) | Early DOM snapshots and text dumps (`entry.txt`, `mode.txt`, `stages.txt`, `fog.txt`, `garage.txt`, etc.); raw files were removed from this checkout. |
 
 ## 2. Live Visual & Gameplay CDP Captures
 

@@ -1,6 +1,6 @@
 # Project state
 
-A complete, standalone WebGL2 + TypeScript build of **BLIND APEX — Rally** exists in `c:\Users\RIYAN\Desktop\REA\blind-apex` and runs cleanly offline or embedded inside a nested-path iframe without any backend or reference-site dependency.
+A complete, standalone WebGL2 + TypeScript build of **BLIND APEX — Rally** resides in this repository and runs cleanly offline or embedded inside a nested-path iframe without any backend or reference-site dependency.
 
 ## Implemented systems
 - **Game Modes & Flow**: Solo Rally (AI co-driver + personal record ghost), Local Same-Screen Co-op (`LIVE MAP` spline tablet with `50`/`100`m distance markers + manual `J`/`K` call & repeat controls), Quick Drive launch, 3D Showroom Garage, How To Play, and 5-tab Settings (`Camera`, `Controls`, `Graphics`, `Audio`, `Co-driver`). Online multiplayer and external billing/currency stores are completely excluded.

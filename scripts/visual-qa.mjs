@@ -105,6 +105,7 @@ try {
         viewport,
         deviceScaleFactor: await page.evaluate(() => window.devicePixelRatio),
         capturedAt: new Date().toISOString(),
+        captureFilesRetained: true,
         frameTimesDuringSoloCockpit: frameTimes,
         captures,
         pageErrors: errs,
